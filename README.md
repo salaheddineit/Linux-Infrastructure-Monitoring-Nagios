@@ -41,13 +41,7 @@ sudo firewall-cmd --reload
 sudo systemctl enable --now nagios httpd
 ```
 
-![Validation de la configuration](screenshots/02-nagios-configuration-validation.png)
-![Service Nagios](screenshots/03-nagios-service.png)
-![Service Apache](screenshots/03-httpd-service.png)
-
 Interface Web : `http://192.168.10.10/nagios/`
-
-![Interface Web Nagios](screenshots/04-nagios-web-interface.png)
 
 ## 3. Supervision des hôtes et services
 
@@ -69,9 +63,6 @@ sudo nagios -v /etc/nagios/nagios.cfg
 sudo systemctl restart nagios
 ```
 
-![Configuration des hôtes et services](screenshots/06-nagios-hosts-services-configuration.png)
-![Hôtes et services supervisés](screenshots/05-nagios-hosts-and-services.png)
-
 ## 4. Tests des plugins
 
 ```bash
@@ -81,7 +72,6 @@ cd /usr/lib64/nagios/plugins
 ./check_tcp -H 192.168.10.10 -p 80
 ```
 
-![Tests des plugins](screenshots/07-nagios-plugin-tests.png)
 
 ## 5. Simulation de pannes
 
@@ -92,14 +82,10 @@ sudo systemctl stop sshd    # le service passe à CRITICAL
 sudo systemctl start sshd   # le service revient à OK
 ```
 
-![Panne SSH](screenshots/08-nagios-ssh-failure-detection.png)
-![Rétablissement SSH](screenshots/09-nagios-ssh-recovery.png)
-
 ### HTTP (SRV1)
 
 L'indisponibilité du port 80 est détectée et enregistrée comme CRITICAL dans les journaux.
 
-![Panne HTTP](screenshots/11-nagios-http-critical.png)
 
 ## 6. Journaux
 
@@ -108,7 +94,6 @@ sudo journalctl -u nagios -n 30 --no-pager
 sudo tail -f /var/log/nagios/nagios.log
 ```
 
-![Journaux Nagios](screenshots/10-nagios-logs.png)
 
 ## États Nagios
 
