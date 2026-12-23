@@ -24,8 +24,6 @@ Installation et configuration de **Nagios Core** sous **Fedora 44** pour supervi
 sudo dnf install -y nagios nagios-httpd nagios-plugins-all httpd httpd-tools
 ```
 
-![Installation de Nagios](screenshots/01-nagios-installation.png)
-
 ## 2. Configuration initiale
 
 ```bash
